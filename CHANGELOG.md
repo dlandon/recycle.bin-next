@@ -4,6 +4,20 @@ The **Next** series continues development of the plugin by the original author a
 
 Development of the plugin will continue with ongoing fixes, enhancements, and maintenance improvements.
 
+## Recycle Bin - Next
+
+## 2026.11.29
+
+### Fixes and Improvements
+
+- Keep the Exclude Shares dropdown usable after refreshing a log tab and returning to Settings.
+- Load default settings on fresh installs using `parse_plugin_cfg`.
+- Remove the SMB veto for `.Recycle.Bin` so Samba can refresh file access times when recycling files. This prevents newly recycled files with old access times from being purged immediately. Folder visibility follows Unraid’s **Hide “dot” files** setting.
+- Report failures from manual and scheduled aged-file purges. Protect the purge PID file with the operation lock.
+- Validate targets when emptying the full recycle bin or an individual share’s bin. Skip bins containing nested mounts, report deletion failures, and remove hidden entries and dangling symlinks while preserving the recycle bin directory.
+- Serialize startup, shutdown, and reload operations. Check array and SMB state on every startup path and prevent background inotify processes from holding reload locks.
+- Build the shared recycle bin list even when logging is disabled. Use the same list for inotify monitoring, trash sizing, and recycle-delete to eliminate the duplicate watch list.
+
 ## 2026.11.20
 
 ### Improved

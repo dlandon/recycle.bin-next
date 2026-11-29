@@ -3,13 +3,13 @@
 <!ENTITY name		"recycle.bin-next">
 <!ENTITY plugin		"recycle.bin">
 <!ENTITY author		"dlandon">
-<!ENTITY version	"2026.11.20">
+<!ENTITY version	"2026.11.29">
 <!ENTITY launch		"Settings/RecycleBin">
 <!ENTITY gitURL		"https://raw.githubusercontent.com/&author;/&name;/master">
 <!ENTITY tgzURL		"https://raw.githubusercontent.com/&author;/&name;/v&version;">
 <!ENTITY pluginURL	"&gitURL;/&name;.plg">
 <!ENTITY supportURL	"https://github.com/dlandon/&name;/discussions/">
-<!ENTITY MD5		"de02a84bcac04c751220e12db86b1df7">
+<!ENTITY MD5		"2ecd543502c682f7f8fbb76cdcec98ad">
 ]>
 
 <PLUGIN	name="&plugin;"
@@ -24,6 +24,15 @@
 <CHANGES>
 ##&name;
 ###&version;
+- Fix: Keep the Exclude Shares dropdown usable after refreshing a log tab and returning to Settings.
+- Fix: Use 'parse_plugin_cfg' to use the default settings on a fresh install.
+- Fix: Stop adding the SMB veto for .Recycle.Bin. This lets Samba refresh access time when recycling files and prevents newly recycled files with old access times from being purged immediately. Folder visibility follows Unraid's Hide "dot" files setting.
+- Fix: Report failures from manual and scheduled aged-file purges. Keep the purge PID file protected by the operation lock.
+- Fix: Validate full-bin and per-share empty targets, skip bins containing nested mounts, and report deletion failures. Remove hidden entries and dangling symlinks while keeping the recycle bin directory.
+- Fix: Serialize Recycle Bin startup, shutdown, and reload operations. Check array and SMB state on every startup path and prevent background inotify processes from holding reload locks.
+- Fix: Build the shared recycle bin list even when logging is disabled, and use it directly for inotify monitoring to eliminate the duplicate watch list.
+
+###2026.11.20
 - Fix: Limit activity monitoring to configured Recycle Bin folders, including those on mounted Unassigned Devices.
 - Fix: Apply configuration changes when all shares are excluded. Activity logging stays idle until an eligible share becomes available.
 - Fix: Report unexpected termination of the inotify watcher.
@@ -221,26 +230,6 @@ fi
 </INLINE>
 </FILE>
 
-<FILE Name="/boot/config/plugins/&plugin;/&plugin;.cfg">
-<INLINE>
-<![CDATA[
-SERVICE="disable"
-HIDE_FOLDER="no"
-BACKGROUND="yes"
-DIR_MODE=""
-PARAMETERS=""
-EXCLUDE=""
-EXCLUDE_DIRS=""
-EXCLUDE_SHARES="appdata,docker,domains,syslog,system"
-SCHEDRUN="no"
-AGE="7"
-NOTIFY="no"
-LOG="yes"
-INCLUDE_UD="no"
-]]>
-</INLINE>
-</FILE>
-
 <!--
 The 'post-install' script.
 -->
@@ -262,16 +251,20 @@ chmod +x /usr/local/emhttp/plugins/&plugin;/scripts/* /usr/local/emhttp/plugins/
 ln -sf /usr/local/emhttp/plugins/recycle.bin/scripts/recycle-delete /usr/local/sbin/recycle-delete
 
 #
-# Start recycle bin.
+# At boot, let the array's started event start Recycle Bin.
 #
-echo "Starting Recycle Bin..."
+array_state_file="/usr/local/emhttp/state/var.ini"
+mdState=""
+if [ -r "$array_state_file" ]; then
+	. "$array_state_file"
+fi
 
-#
-# Run the startup event. It backgrounds the delayed service start.
-#
-if ! /bin/bash "/usr/local/emhttp/plugins/&plugin;/event/started"; then
-	echo "ERROR: &name; files are installed, but the startup event failed."
-	exit 1
+if [ "$mdState" = "STARTED" ]; then
+	echo "Starting Recycle Bin..."
+	if ! /bin/bash "/usr/local/emhttp/plugins/&plugin;/event/started"; then
+		echo "ERROR: &name; files are installed, but the startup event failed."
+		exit 1
+	fi
 fi
 
 #
