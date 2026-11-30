@@ -6,6 +6,7 @@ Recycle Bin - Next provides enhanced SMB safe-delete functionality for Unraid, i
 The Recycle Bin Deleted and Removed log viewers support filtering by multiple search terms, wildcard matching (* and ?), and exclusion filters using !, making it easy to isolate the events you're looking for.
 
 ## Support ongoing maintenance
+
 If you rely on this plugin, a voluntary donation helps fund the time I spend investigating bug reports, testing fixes, and keeping the plugin compatible with new Unraid releases.
 
 [**Donate via PayPal**](https://www.paypal.com/us/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=EJGPC7B5CS66E)
