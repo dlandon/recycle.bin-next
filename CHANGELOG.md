@@ -6,6 +6,15 @@ Development of the plugin will continue with ongoing fixes, enhancements, and ma
 
 ## Recycle Bin - Next
 
+## 2026.12.13
+
+### Fixes and Improvements
+
+- Keep watch setup messages out of the inotify error file to preserve the last actual error for troubleshooting.
+- Log when Recycle Bin begins setting up inotify watches and when all recursive watches are established.
+
+## Recycle Bin - Next
+
 ## 2026.11.29
 
 ### Fixes and Improvements

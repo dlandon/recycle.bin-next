@@ -3,13 +3,13 @@
 <!ENTITY name		"recycle.bin-next">
 <!ENTITY plugin		"recycle.bin">
 <!ENTITY author		"dlandon">
-<!ENTITY version	"2026.11.29">
+<!ENTITY version	"2026.12.13">
 <!ENTITY launch		"Settings/RecycleBin">
 <!ENTITY gitURL		"https://raw.githubusercontent.com/&author;/&name;/master">
 <!ENTITY tgzURL		"https://raw.githubusercontent.com/&author;/&name;/v&version;">
 <!ENTITY pluginURL	"&gitURL;/&name;.plg">
 <!ENTITY supportURL	"https://github.com/dlandon/&name;/discussions/">
-<!ENTITY MD5		"2ecd543502c682f7f8fbb76cdcec98ad">
+<!ENTITY MD5		"0f53cb7ce4e671fba1800bcc9be0663a">
 ]>
 
 <PLUGIN	name="&plugin;"
@@ -24,6 +24,10 @@
 <CHANGES>
 ##&name;
 ###&version;
+- Fix: Keep watch setup messages out of the inotify error file so it retains the last actual error for troubleshooting.
+- Add: Log when Recycle Bin begins setting up inotify watches and when all recursive watches are established.
+
+###2026.11.29
 - Fix: Keep the Exclude Shares dropdown usable after refreshing a log tab and returning to Settings.
 - Fix: Use 'parse_plugin_cfg' to use the default settings on a fresh install.
 - Fix: Stop adding the SMB veto for .Recycle.Bin. This lets Samba refresh access time when recycling files and prevents newly recycled files with old access times from being purged immediately. Folder visibility follows Unraid's Hide "dot" files setting.
