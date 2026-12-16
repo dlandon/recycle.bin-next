@@ -4,7 +4,7 @@ The **Next** series continues development of the plugin by the original author a
 
 Development of the plugin will continue with ongoing fixes, enhancements, and maintenance improvements.
 
-## 2026.121.16
+## 2026.12.16
 
 ### Fixes and Improvements
 
