@@ -4,7 +4,16 @@ The **Next** series continues development of the plugin by the original author a
 
 Development of the plugin will continue with ongoing fixes, enhancements, and maintenance improvements.
 
-## Recycle Bin - Next
+## 2026.12.16
+
+### Fixes and Improvements
+
+- Automatically update service status, inotify watch setup status, and controls across all tabs.
+- Correct directory exclusion handling and restore share-specific exclusions for SMB and Unassigned Devices shares.
+- Improve recycle-delete safety and ensure consistent aged-file removal while preserving original file modification times.
+- Correct the display of filenames containing HTML special characters.
+- Consolidate Deleted and Removed file log processing and filtering.
+- Update Help and troubleshooting information across all tabs.
 
 ## 2026.12.13
 
@@ -12,8 +21,6 @@ Development of the plugin will continue with ongoing fixes, enhancements, and ma
 
 - Keep watch setup messages out of the inotify error file to preserve the last actual error for troubleshooting.
 - Log when Recycle Bin begins setting up inotify watches and when all recursive watches are established.
-
-## Recycle Bin - Next
 
 ## 2026.11.29
 

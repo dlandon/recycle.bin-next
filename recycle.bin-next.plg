@@ -3,13 +3,13 @@
 <!ENTITY name		"recycle.bin-next">
 <!ENTITY plugin		"recycle.bin">
 <!ENTITY author		"dlandon">
-<!ENTITY version	"2026.12.13">
+<!ENTITY version	"2026.12.16">
 <!ENTITY launch		"Settings/RecycleBin">
 <!ENTITY gitURL		"https://raw.githubusercontent.com/&author;/&name;/master">
 <!ENTITY tgzURL		"https://raw.githubusercontent.com/&author;/&name;/v&version;">
 <!ENTITY pluginURL	"&gitURL;/&name;.plg">
 <!ENTITY supportURL	"https://github.com/dlandon/&name;/discussions/">
-<!ENTITY MD5		"0f53cb7ce4e671fba1800bcc9be0663a">
+<!ENTITY MD5		"bfe12acbb1d0a945370f0fc8267d80c5">
 ]>
 
 <PLUGIN	name="&plugin;"
@@ -24,6 +24,21 @@
 <CHANGES>
 ##&name;
 ###&version;
+- Fix: Properly escape filenames containing HTML special characters when displaying log entries.
+- Fix: Correct Samba directory exclusion formatting and restore share-specific directory exclusions for SMB and Unassigned Devices shares.
+- Fix: Update file access times when using recycle-delete to ensure consistent aged-file removal while preserving original modification times.
+- Fix: Prevent recycle-delete from recycling a share root or following symbolic links to their targets.
+- Add: Display "Setting up watches..." while inotify establishes recursive watches during startup and after Unassigned Devices mount and unmount operations.
+- Add: Automatically update Recycle Bin status across all tabs without requiring a page refresh.
+- Add: Automatically update Start, Stop and Reload buttons and tab availability when the Recycle Bin running state changes.
+- Add: Automatically update log filter controls when the service or logging state changes.
+- Improve: Consolidate Deleted and Removed file log generation and filtering into common functions, reducing duplicate code.
+- Improve: Update Help across all tabs to clarify Recycle Bin operation, watch setup status, log filtering, manual refresh behavior, and troubleshooting procedures.
+- Improve: Clarify global and share-specific directory exclusions, wildcard support, and Unassigned Devices syntax in Help.
+- Improve: Clarify recycle-delete behavior and access-time-based file retention in Help.
+- Improve: Match the Clear Filter icon in Help to the red icon in the UI.
+
+###2026.12.13
 - Fix: Keep watch setup messages out of the inotify error file so it retains the last actual error for troubleshooting.
 - Add: Log when Recycle Bin begins setting up inotify watches and when all recursive watches are established.
 

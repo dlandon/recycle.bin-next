@@ -1,0 +1,336 @@
+<?xml version='1.0' standalone='yes'?>
+<!DOCTYPE PLUGIN [
+<!ENTITY name		"file.activity-next">
+<!ENTITY plugin		"file.activity">
+<!ENTITY author		"dlandon">
+<!ENTITY version	"2026.12.16">
+<!ENTITY launch		"Tools/FileActivity">
+<!ENTITY gitURL		"https://raw.githubusercontent.com/&author;/&name;/master">
+<!ENTITY tgzURL		"https://raw.githubusercontent.com/&author;/&name;/v&version;">
+<!ENTITY pluginURL	"&gitURL;/&name;.plg">
+<!ENTITY supportURL	"https://github.com/dlandon/&name;/discussions">
+<!ENTITY MD5		"6ee8f366179efacc43fdaf90547d80a5">
+]>
+
+<PLUGIN	name="&plugin;"
+		author="&author;"
+		version="&version;"
+		launch="&launch;"
+		pluginURL="&pluginURL;"
+		support="&supportURL;"
+		icon="folder"
+		min="6.12.0">
+
+<CHANGES>
+##&name;
+###&version;
+
+
+###2026.12.16
+- Fix: Honor an empty Exclude Shares selection instead of automatically excluding appdata. Retain appdata as the default when no exclusion setting exists.
+- Fix: Preserve saved exclusions for temporarily unavailable shares when applying settings.
+- Fix: Remove duplicate exclusion warning element ID.
+- Fix: Use parse_plugin_cfg() to load default settings on a fresh installation.
+- Fix: Properly escape filenames containing HTML special characters when displaying activity logs.
+- Add: Automatically update File Activity status across all tabs, including when inotify watches are being established.
+- Add: Automatically update the Start/Stop button and filter controls when the service or logging state changes.
+- Add: Display a warning when no shares are excluded to alert users to potentially excessive logging.
+- Add: Refresh button to the Settings page.
+- Improve: Consolidate log reading and filtering so both activity tabs share the same filtered log data, reducing duplicate processing.
+- Improve: Update Help text across all tabs to clarify monitoring options, share exclusions, watch setup status, log filtering, retention, and manual refresh behavior. Match the Clear Filter icon in Help to the red icon in the UI.
+
+###2026.11.24
+- Fix: Suppress routine inotify watch messages while preserving watch setup status and errors.
+- Fix: Prevent File Activity from starting before the array is ready during boot. Retain automatic restart after plugin updates when the array is running.
+- Fix: Skip excluded share directories during recursive watch setup to reduce startup time and disk I/O.
+- Fix: Keep the Exclude Shares dropdown usable after refreshing a log tab and returning to Settings.
+
+###2026.11.20
+- Fix: Replace the Exclude Shares text field with a checklist populated from Unraid's share list.
+- Fix: Preselect saved exclusions case-insensitively and omit shares that no longer exist.
+- Fix: Warn when all available shares are excluded.
+- Fix: Create the activity log at startup while preserving existing entries.
+- Fix: Report recursive watch setup in the UI and log when watches are established.
+- Fix: Drain the previous inotify stderr reader before restarting the watcher and clean up the watch status on shutdown.
+- Fix: Handle unexpected inotify termination and match excluded share paths at directory boundaries.
+- Fix: Generate share exclusions for every monitored array disk and pool so they also apply to share directories created later. Omit `/mnt/user` and `/mnt/user0` paths.
+- Fix: Apply share exclusions across monitored array disks and pools, including where share directories are created later.
+- Fix: Remove redundant /mnt/user and /mnt/user0 paths from the exclusion list.
+- Fix: Show a warning beside Log Open File Events when enabled because it can generate a large number of log entries.
+
+###2026.11.03
+- Fix: Validate the plugin bundle before stopping File Activity or removing installed files.
+- Fix: Report bundle extraction failures and abort installation.
+- Fix: Improve old bundle cleanup to preserve the exact current bundle.
+- Fix: Wait for pending startup before stopping File Activity.
+- Fix: Report shutdown failures and abort installation, removal, or update when stopping fails.
+- Fix: Replace 'at' startup scheduling with direct startup event execution, retaining the 30-second delay.
+
+###2026.10.25
+- Fix: Retry File Activity inotify after a failed configuration reload, allowing transient mount or unmount changes to settle before rebuilding the watch list.
+
+###2026.09.08
+- Fix: Improve File Activity inotify startup, shutdown, and restart reliability.
+- Fix: Prevent multiple File Activity inotify manager instances from running simultaneously.
+- Fix: Improve detection and handling of inotifywait startup and unexpected termination failures.
+- Fix: Prevent repeated inotify recovery attempts when inotifywait cannot recover from an error.
+- Fix: Improve File Activity inotify error logging to report the cause of startup and recovery failures.
+- Rem: Remove the inotify watches limit check.  Use the default inotify watches and log a message that there are not enough inotify watches so user can take action to correct.
+
+###2026.09.01
+- Fix: File Activity inotify could fail to restart after configuration changes or rapid stop/start operations.
+
+###2026.08.05
+- Fix: Unassigned Devices show on the Settings page in their own group.
+- Fix: Unassigned Device with spaces in the share name (Mountpoint) were not added to File Activity.
+- Fix: Unassigned Devices shares not showing correctly on the Shares page.
+
+###2026.07.24
+- Fix: Do not complete a reload request if the File Activity is stopped.
+- Add: Advanced log filtering to the Share Activity and Disk Activity pages.
+- Add: "Hide attributes" option to suppress ATTRIB events.
+- Add: Support for multiple comma-separated search terms and '*'/'?' wildcards.
+- Add: Filter help text and a clear filter button.
+
+###2026.06.21
+- Fix: When changing an Unraid share, the File Activity would be started if it was not running.  It is supposed to update, but not start if stopped.
+- Fix: During array shutdown, the heavy UD unmounting activity would get into a timing issue where a folder to monitor by inotify could go unavailable.  Inotify is restarted to fix this issue.
+
+###2026.06.06
+- Fix: Change file activity script to do a 'reload' and not a 'restart'.  Reloads are queued and one 'reload' is applied after 10 seconds of no 'reload' requests.  This keeps the UD mounts/unmounts from thrashing the file activity until things settle down.
+- Add: Delay initial startup of file activity for 30 seconds during a boot or plugin update to be sure the server is in a stable condition.
+
+###2026.05.10
+- Fix: Conflicts starting File Activity on boot.
+
+###2026.05.03
+- Fix: Double start issue when array is first booted.
+- Fix: File Activity Inotify stops if a second startup instance is attempted.
+
+###2026.04.23
+- Fix: Reboot start up issue from var.ini file not available causing an email script error.
+- Fix: Add longer delay when booting up before starting file activity.
+
+###2026.04.06
+- Fix: Move lock files and improve lock handling in inotify.
+- Fix: Situation where logging stopped and File Activity would not restart.
+- Fix: Show when File Activity is running but logging has stopped.
+
+###2026.03.22
+- Fix: Align plugin name with other Next plugins.
+- Fix: Shares with spaces are not excluded properly.
+- Fix: Improve inotify error reporting and refactor for robustness.
+- Fix: Stop and start when plugin is installed and updated.
+- Add: Integrate with UD to restart file activity when UD disks are mounted/unmounted to adjust for changes.
+- Add: Display what UD devices are being monitored by file activity on the settings page.
+
+###2026.02.13
+- Fix: Change log date format to not zero fill the day.
+- Fix: More changes to make inotifywait more robust.
+- Add: Show the excluded shares on the file activity settings page.
+
+###2026.02.02
+- Fix: Excluded shares not being excluded properly.
+
+###2026.02.01
+- Fix: Today filter not working properly with zero padded days.
+
+###2026.01.29
+- Fix: Cache and Pools not showing in Share file activity.
+- Fix: Rework fifo handling and check for enough watches in inotify.file.activity script.
+
+###2026.01.14
+- Fix: Reversion that broke logging.
+
+###2026.01.13a
+- Fix: Update check for file activity next.
+
+###2026.01.13
+- Add: Mark deleted files as 'DELETE_RECYCLED' when recycled by the Recycle Bin, and 'DELETE_RAW' when deleted and not added to the Recycle Bin.  This can help understand if the Recycle Bin is working.
+- Add: List of Disks and Pools being monitored on the Settings page.
+- Add: Filter switch to show only today's activity on 'Share Activity' and 'Disk and Pool Activity' pages.
+
+###2025.12.29
+- Fix: Inotify FIFO error terminating inotify.
+- Fix: Inotify.file.activity script does not terminate properly when there is an inotify error.
+
+###2025.12.27
+- Fix: Do not start file activity if the array is not running.
+- Fix: Some fixes and code refactors.
+- Fix: Inotify include and exlude fixes for proper inotify operation.
+- Fix: Default max log lines to 5000 and not 2000.
+
+###2025.12.05
+- First release as File Activity - Next.
+- Initial release.
+</CHANGES>
+
+<!--
+Copyright 2017-2026 Dan Landon
+This is the webGUI plugin to view disk file activity.
+
+Permission is granted to use this software for personal, educational, or internal use only.
+Commercial use, redistribution, or modification of this software or any derived works
+is strictly prohibited without prior written permission.
+
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+-->
+
+<!--
+Get the plugin bundle.
+-->
+<FILE Name="/boot/config/plugins/&plugin;/&name;-&version;.tgz">
+<URL>"&tgzURL;/&name;-&version;.tgz"</URL>
+<MD5>&MD5;</MD5>
+</FILE>
+
+<!--
+The 'pre-install' script.
+-->
+<FILE Run="/bin/bash">
+<INLINE>
+#
+# The previous file activity plugin cannot be installed.
+#
+if [ -f /boot/config/plugins/&plugin;.plg ] ; then
+echo ""
+echo "-----------------------------------------------------------"
+echo " &name; has not been installed!"
+echo ""
+echo " The previous File Activity plugin is installed."
+echo ""
+echo " You must uninstall the File Activity plugin"
+echo " before installing File Activity - Next."
+echo ""
+echo "-----------------------------------------------------------"
+echo ""
+exit 1
+fi
+
+#
+# Validate the bundle before changing the installed plugin.
+#
+
+if ! tar -tf "/boot/config/plugins/&plugin;/&name;-&version;.tgz" >/dev/null 2>&amp;1; then
+	echo "ERROR: &name; bundle is missing or invalid. Installation aborted."
+	exit 1
+fi
+
+#
+# Stop file activity if it is running.
+#
+echo "Stopping File Activity..."
+
+if [ -x "/usr/local/emhttp/plugins/&plugin;/scripts/rc.&plugin;" ]; then
+	if ! "/usr/local/emhttp/plugins/&plugin;/scripts/rc.&plugin;" stop; then
+		echo "ERROR: Unable to stop File Activity. Installation aborted."
+		exit 1
+	fi
+fi
+
+#
+# Remove emhttp files so we can re-install.
+#
+rm -rf /usr/local/emhttp/plugins/&plugin;/* 2>/dev/null
+
+#
+# Remove old 'bundle' files.
+#
+for bundle in /boot/config/plugins/&plugin;/&name;*.tgz; do
+	if [[ -f "$bundle" &amp;&amp; "$bundle" != "/boot/config/plugins/&plugin;/&name;-&version;.tgz" ]]; then
+		rm -f -- "$bundle"
+	fi
+done
+</INLINE>
+</FILE>
+
+<!--
+Install the plugin bundle.
+-->
+<FILE Run="/bin/bash">
+<INLINE>
+#
+# Create plugin directory
+#
+mkdir -p /boot/config/plugins/&plugin; 2>/dev/null
+
+#
+# Install the 'bundle'.
+#
+if ! tar -xf "/boot/config/plugins/&plugin;/&name;-&version;.tgz" -C /usr/local/emhttp/plugins; then
+	echo "ERROR: Unable to extract &name; bundle. Installation aborted."
+	exit 1
+fi
+</INLINE>
+</FILE>
+
+<!--
+The 'post-install' script.
+-->
+<FILE Run="/bin/bash">
+<INLINE>
+#
+# Create disks file directory.
+#
+mkdir -p /tmp/&plugin;
+
+
+#
+# At boot, the array's started event will start File Activity.
+#
+array_state_file="/usr/local/emhttp/state/var.ini"
+mdState=""
+if [ -r "$array_state_file" ]; then
+	. "$array_state_file"
+fi
+
+if [ "$mdState" = "STARTED" ]; then
+	echo "Starting File Activity..."
+	if ! /bin/bash "/usr/local/emhttp/plugins/&plugin;/event/started"; then
+		echo "ERROR: &name; files are installed, but the startup event failed."
+		exit 1
+	fi
+fi
+
+echo ""
+echo "-----------------------------------------------------------"
+echo " &name; is installed."
+echo " Copyright 2017-2026, &author;"
+echo " Version: &version;"
+echo "-----------------------------------------------------------"
+echo ""
+</INLINE>
+</FILE>
+
+<!--
+The 'remove' script.
+-->
+<FILE Run="/bin/bash" Method="remove">
+<INLINE>
+#
+# Stop file activity.
+#
+echo "Stopping File Activity..."
+
+if [ -x "/usr/local/emhttp/plugins/&plugin;/scripts/rc.&plugin;" ]; then
+	if ! "/usr/local/emhttp/plugins/&plugin;/scripts/rc.&plugin;" stop; then
+		echo "ERROR: Unable to stop File Activity. Removal aborted."
+		exit 1
+	fi
+fi
+
+#
+# Remove all plugin files.
+#
+rm -rf /usr/local/emhttp/plugins/&plugin; 2>/dev/null
+
+echo ""
+echo "-----------------------------------------------------------"
+echo " &name; has been removed."
+echo " Version: &version;"
+echo "-----------------------------------------------------------"
+echo ""
+</INLINE>
+</FILE>
+
+</PLUGIN>
