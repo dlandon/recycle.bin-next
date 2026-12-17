@@ -41,10 +41,6 @@ If a delete did not occur over SMB on an individual share, it will not be recycl
 
 The Next series of this plugin is actively maintained by the original author and continues development of the project with ongoing fixes, improvements, and enhancements.
 
-## About This Project
-
-The Next series of this plugin is actively maintained by the original author and continues development of the project with ongoing fixes, improvements, and enhancements.
-
 ## Installing Recycle Bin - Next
 
 To install manually, enter one of the URLs below in the **Enter URL** field on the Unraid Plugins page.
