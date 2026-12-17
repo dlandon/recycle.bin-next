@@ -37,10 +37,6 @@ If a delete did not occur over SMB on an individual share, it will not be recycl
 - Flexible log filtering with multiple search terms, wildcard matching (`*` and `?`), and exclusion filters using `!`.
 - Compatible with Custom SMB Shares while storing recycled files in the parent Unraid share's recycle bin.
 
-## About This Project
-
-The Next series of this plugin is actively maintained by the original author and continues development of the project with ongoing fixes, improvements, and enhancements.
-
 ## Installing Recycle Bin - Next
 
 To install manually, enter one of the URLs below in the **Enter URL** field on the Unraid Plugins page.
