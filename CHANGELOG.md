@@ -4,6 +4,15 @@ The **Next** series continues development of the plugin by the original author a
 
 Development of the plugin will continue with ongoing fixes, enhancements, and maintenance improvements.
 
+## 2026.12.18
+
+### Fixes and Improvements
+
+- Prevent the Unraid progress indicator from remaining active while trash sizes are calculated in the background during startup.
+- Disable Reload, Remove Aged Files, and Empty All Trash while inotify watches are being established.
+- Automatically clear trash removal confirmations when Recycle Bin stops or watch setup begins to prevent unintended file removal.
+- Disable Run Selected Check while inotify watches are being established, preserving the selected troubleshooting check.
+
 ## 2026.12.16
 
 ### Fixes and Improvements
@@ -20,7 +29,7 @@ Development of the plugin will continue with ongoing fixes, enhancements, and ma
 ### Fixes and Improvements
 
 - Keep watch setup messages out of the inotify error file to preserve the last actual error for troubleshooting.
-- Log when Recycle Bin begins setting up inotify watches and when all recursive watches are established.
+- Log when Recycle Bin begins setting up inotify watches and when all recursive watches are established.
 
 ## 2026.11.29
 

@@ -3,13 +3,13 @@
 <!ENTITY name		"recycle.bin-next">
 <!ENTITY plugin		"recycle.bin">
 <!ENTITY author		"dlandon">
-<!ENTITY version	"2026.12.16">
+<!ENTITY version	"2026.12.18">
 <!ENTITY launch		"Settings/RecycleBin">
 <!ENTITY gitURL		"https://raw.githubusercontent.com/&author;/&name;/master">
 <!ENTITY tgzURL		"https://raw.githubusercontent.com/&author;/&name;/v&version;">
 <!ENTITY pluginURL	"&gitURL;/&name;.plg">
 <!ENTITY supportURL	"https://github.com/dlandon/&name;/discussions/">
-<!ENTITY MD5		"bfe12acbb1d0a945370f0fc8267d80c5">
+<!ENTITY MD5		"b2becd56e464f001513e184887def3a1">
 ]>
 
 <PLUGIN	name="&plugin;"
@@ -24,6 +24,12 @@
 <CHANGES>
 ##&name;
 ###&version;
+- Fix: Prevent the Unraid progress indicator from remaining active while Recycle Bin trash sizes are calculated in the background during startup.
+- Improve: Disable Reload, Remove Aged Files, and Empty All Trash controls while inotify watches are being established.
+- Improve: Automatically clear trash removal confirmations when Recycle Bin stops or watch setup begins to prevent unintended file removal.
+- Improve: Disable Run Selected Check while inotify watches are being established, preserving the selected troubleshooting check.
+
+###2026.12.16
 - Fix: Properly escape filenames containing HTML special characters when displaying log entries.
 - Fix: Correct Samba directory exclusion formatting and restore share-specific directory exclusions for SMB and Unassigned Devices shares.
 - Fix: Update file access times when using recycle-delete to ensure consistent aged-file removal while preserving original modification times.
